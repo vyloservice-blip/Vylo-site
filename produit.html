@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche produit — VYLO.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        .product-page { padding: 44px 0 100px; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 28px;
+            color: var(--text-gray, #666);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .product-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+            gap: 56px;
+            align-items: start;
+        }
+
+        .product-main-img {
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background: var(--bg-cream, #f7f5f0);
+            border: 1px solid var(--border-light, #e5e2da);
+        }
+
+        .product-main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-details h1 {
+            font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+            font-size: 2.4rem;
+            font-weight: 500;
+            color: var(--green-dark, #1f3a2e);
+            margin: 8px 0 10px;
+        }
+
+        .product-price {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--green-dark, #1f3a2e);
+            margin-bottom: 18px;
+        }
+
+        .product-desc {
+            color: var(--text-gray, #666);
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+
+        .product-block { margin-bottom: 22px; }
+
+        .product-label {
+            display: block;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-gray, #666);
+            margin-bottom: 10px;
+        }
+
+        .size-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .size-btn {
+            min-width: 50px;
+            padding: 10px 14px;
+            border: 1px solid var(--border-light, #d8d3c8);
+            background: #fff;
+            color: var(--text-dark, #1c1c1c);
+            cursor: pointer;
+            font-size: 0.92rem;
+            font-family: inherit;
+        }
+
+        .size-btn.active,
+        .size-btn[aria-pressed="true"] {
+            background: var(--green-dark, #1f3a2e);
+            border-color: var(--green-dark, #1f3a2e);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .qty-input {
+            width: 96px;
+            padding: 10px 12px;
+            border: 1px solid var(--border-light, #d8d3c8);
+            background: #fff;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .btn-buy {
+            display: block;
+            width: 100%;
+            padding: 15px 24px;
+            background: var(--green-dark, #1f3a2e);
+            color: #fff;
+            border: none;
+            font-size: 0.92rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .cart-feedback {
+            margin-top: 12px;
+            font-size: 0.92rem;
+            color: var(--green-dark, #1f3a2e);
+        }
+
+        .cart-feedback a {
+            color: var(--green-dark, #1f3a2e);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .tech-sheet {
+            margin-top: 34px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-light, #e5e2da);
+        }
+
+        .tech-sheet h2 {
+            font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+            font-size: 1.35rem;
+            color: var(--green-dark, #1f3a2e);
+            margin: 0 0 14px;
+        }
+
+        .tech-list div {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border-light, #e5e2da);
+            font-size: 0.92rem;
+        }
+
+        .tech-list dt { color: var(--text-gray, #666); }
+        .tech-list dd { margin: 0; font-weight: 500; text-align: right; }
+
+        @media (max-width: 900px) {
+            .product-layout { grid-template-columns: 1fr; gap: 32px; }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <header class="navbar">
+        <a href="index.html" class="logo">VYLO<span>.</span></a>
+        <nav class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="index.html#univers">Notre univers</a>
+            <a href="index.html#valeurs">Nos valeurs</a>
+            <a href="produits.html" class="active">Nos produits</a>
+            <a href="panier.html" id="nav-cart-link">Mon panier</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vylo.service@gmail.com&su=Contact%20VYLO." target="_blank" rel="noopener" class="btn-nav">Contact</a>
+        </nav>
+    </header>
+
+    <main class="product-page">
+        <div class="container">
+            <a href="produits.html" class="back-link">← Retour au catalogue</a>
+
+            <div class="product-layout">
+                <div class="product-main-img">
+                    <img id="prod-img" src="Sweat.webp" alt="Pull Oversize VYLO.">
+                </div>
+
+                <div class="product-details">
+                    <span class="eyebrow" id="prod-cat">PULLS</span>
+                    <h1 id="prod-title">Pull <em>Oversize Noir.</em></h1>
+                    <p class="product-price" id="prod-price">40 €</p>
+                    <p class="product-desc" id="prod-desc">
+                        Pièce unisexe en coton lourd, confortable au quotidien.
+                    </p>
+
+                    <div class="product-block">
+                        <span class="product-label">Taille : <strong id="selected-size-label">M</strong></span>
+                        <div class="size-selector" id="size-selector">
+                            <button type="button" class="size-btn" data-size="XS" aria-pressed="false">XS</button>
+                            <button type="button" class="size-btn" data-size="S" aria-pressed="false">S</button>
+                            <button type="button" class="size-btn active" data-size="M" aria-pressed="true">M</button>
+                            <button type="button" class="size-btn" data-size="L" aria-pressed="false">L</button>
+                            <button type="button" class="size-btn" data-size="XL" aria-pressed="false">XL</button>
+                        </div>
+                    </div>
+
+                    <div class="product-block">
+                        <label for="prod-qty" class="product-label">Quantité</label>
+                        <input type="number" id="prod-qty" class="qty-input" min="1" max="20" value="1">
+                    </div>
+
+                    <div class="product-actions">
+                        <button type="button" id="add-to-cart-btn" class="btn-buy">Ajouter au panier</button>
+                        <p id="cart-feedback" class="cart-feedback"></p>
+                    </div>
+
+                    <div class="tech-sheet">
+                        <h2>Fiche technique</h2>
+                        <dl class="tech-list">
+                            <div><dt>Référence</dt><dd id="spec-ref">VYR-PL-01</dd></div>
+                            <div><dt>Matière</dt><dd id="spec-mat">100 % coton biologique</dd></div>
+                            <div><dt>Grammage</dt><dd id="spec-gsm">450 g/m²</dd></div>
+                            <div><dt>Coupe</dt><dd id="spec-cut">Oversize / unisexe</dd></div>
+                            <div><dt>Couleur</dt><dd id="spec-color">Noir</dd></div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-flex">
+            <a href="index.html" class="logo logo-light">VYLO<span>.</span></a>
+            <p class="copyright">© 2026 VYLO. Tous droits réservés.</p>
+            <a href="#top" class="back-to-top">Retour en haut ↑</a>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const CATALOG = {
+                "pull-noir": { id: "pull-noir", cat: "PULLS", name: "Pull Oversize Noir", titleHtml: "Pull <em>Oversize Noir.</em>", price: 40, img: "Sweat.webp", ref: "VYR-PL-01", mat: "100 % coton biologique", gsm: "450 g/m²", cut: "Oversize / unisexe", color: "Noir", days: 4, desc: "Hoodie à capuche en coton lourd avec marquage VYLO." },
+                "pull-creme": { id: "pull-creme", cat: "PULLS", name: "Pull Oversize Crème", titleHtml: "Pull <em>Oversize Crème.</em>", price: 40, img: "Sweat2.webp", ref: "VYR-PL-02", mat: "100 % coton biologique", gsm: "450 g/m²", cut: "Oversize / unisexe", color: "Crème", days: 4, desc: "Teinte crème naturelle avec marquage vert sapin." },
+                "pull-vert": { id: "pull-vert", cat: "PULLS", name: "Pull Oversize Vert Sapin", titleHtml: "Pull <em>Oversize Vert Sapin.</em>", price: 40, img: "Sweat3.webp", ref: "VYR-PL-03", mat: "100 % coton biologique", gsm: "450 g/m²", cut: "Oversize / unisexe", color: "Vert sapin", days: 4, desc: "Signature vert sapin VYLO., finitions renforcées." },
+                "tshirt-noir": { id: "tshirt-noir", cat: "T-SHIRTS", name: "T-shirt Essentiel Noir", titleHtml: "T-shirt <em>Essentiel Noir.</em>", price: 30, img: "Sweat.webp", ref: "VYR-TS-01", mat: "100 % coton peigné", gsm: "240 g/m²", cut: "Boxy / unisexe", color: "Noir", days: 3, desc: "T-shirt minimaliste à col rond renforcé." },
+                "veste-oversize": { id: "veste-oversize", cat: "VESTES", name: "Veste Oversize", titleHtml: "Veste <em>Oversize.</em>", price: 85, img: "Sweat3.webp", ref: "VYR-VS-01", mat: "Coton tissé lourd", gsm: "520 g/m²", cut: "Oversize / unisexe", color: "Vert sapin", days: 5, desc: "Pièce extérieure structurée à épaules tombantes." },
+                "tote-bag": { id: "tote-bag", cat: "ACCESSOIRES", name: "Tote Bag VYLO", titleHtml: "Tote Bag <em>VYLO.</em>", price: 20, img: "Sweat2.webp", ref: "VYR-AC-01", mat: "Canvas de coton", gsm: "340 g/m²", cut: "Taille unique", color: "Crème", days: 2, desc: "Sac cabas réutilisable avec anses longues." }
+            };
+
+            const STORAGE_KEY = "vayro_panier_v1";
+
+            function readState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) return JSON.parse(raw);
+                } catch (e) {}
+                try {
+                    if (window.name && window.name.startsWith("VAYRO_STATE:")) {
+                        return JSON.parse(window.name.slice("VAYRO_STATE:".length));
+                    }
+                } catch (e) {}
+                return { cart: [], orders: [] };
+            }
+
+            function writeState(state) {
+                const serialized = JSON.stringify(state);
+                try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+                try { window.name = "VAYRO_STATE:" + serialized; } catch (e) {}
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const prod = CATALOG[params.get("id")] || CATALOG["pull-noir"];
+
+            document.getElementById("prod-cat").textContent = prod.cat;
+            document.getElementById("prod-title").innerHTML = prod.titleHtml;
+            document.getElementById("prod-price").textContent = prod.price + " €";
+            document.getElementById("prod-desc").textContent = prod.desc;
+            document.getElementById("prod-img").src = prod.img;
+            document.getElementById("spec-ref").textContent = prod.ref;
+            document.getElementById("spec-mat").textContent = prod.mat;
+            document.getElementById("spec-gsm").textContent = prod.gsm;
+            document.getElementById("spec-cut").textContent = prod.cut;
+            document.getElementById("spec-color").textContent = prod.color;
+
+            let selectedSize = "M";
+            const sizeLabel = document.getElementById("selected-size-label");
+            const sizeButtons = Array.from(document.querySelectorAll(".size-btn"));
+
+            sizeButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    selectedSize = btn.dataset.size;
+                    sizeLabel.textContent = selectedSize;
+                    sizeButtons.forEach((b) => {
+                        const isMatch = b === btn;
+                        b.classList.toggle("active", isMatch);
+                        b.setAttribute("aria-pressed", isMatch ? "true" : "false");
+                    });
+                });
+            });
+
+            function updateBadge() {
+                const state = readState();
+                const count = (state.cart || []).reduce((s, i) => s + i.qty, 0);
+                const link = document.getElementById("nav-cart-link");
+                if (link) link.textContent = count > 0 ? "Mon panier (" + count + ")" : "Mon panier";
+            }
+
+            document.getElementById("add-to-cart-btn").addEventListener("click", () => {
+                const qty = Math.max(1, parseInt(document.getElementById("prod-qty").value, 10) || 1);
+                const state = readState();
+                state.cart = state.cart || [];
+
+                const existing = state.cart.find((item) => item.id === prod.id && item.size === selectedSize);
+                if (existing) {
+                    existing.qty += qty;
+                } else {
+                    state.cart.push({
+                        id: prod.id,
+                        name: prod.name,
+                        price: prod.price,
+                        img: prod.img,
+                        ref: prod.ref,
+                        size: selectedSize,
+                        qty,
+                        days: prod.days
+                    });
+                }
+
+                writeState(state);
+                updateBadge();
+                document.getElementById("cart-feedback").innerHTML =
+                    "Ajouté : <strong>" + qty + " × " + prod.name + "</strong> (Taille <strong>" + selectedSize + "</strong>) — " +
+                    '<a href="panier.html">Ouvrir mon panier</a>';
+            });
+
+            updateBadge();
+        })();
+    </script>
+</body>
+</html>

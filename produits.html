@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos produits — VYLO.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section.collection-section.catalog-page {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            align-items: start;
+            width: 100%;
+            max-width: none;
+            padding: 0 0 100px 0;
+            margin: 0;
+        }
+
+        .catalog-page .catalog-sidebar {
+            grid-column: 1;
+            position: sticky;
+            top: 80px;
+            padding: 32px 24px;
+            border-right: 1px solid var(--border-light, #e5e2da);
+            background-color: var(--bg-cream, #f7f5f0);
+        }
+
+        .catalog-page .sidebar-title {
+            display: block;
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-gray, #666);
+            margin-bottom: 16px;
+        }
+
+        .catalog-page .category-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .catalog-page .category-list a {
+            display: block;
+            padding: 6px 0 6px 12px;
+            text-decoration: none;
+            color: var(--text-dark, #1c1c1c);
+            border-left: 2px solid transparent;
+            font-size: 0.95rem;
+        }
+
+        .catalog-page .category-list a:hover {
+            color: var(--green-dark, #1f3a2e);
+            border-left-color: var(--green-dark, #1f3a2e);
+        }
+
+        .catalog-page .catalog-content {
+            grid-column: 2;
+            min-width: 0;
+            padding: 32px 40px 0;
+        }
+
+        .catalog-page .category-block {
+            scroll-margin-top: 96px;
+            margin-bottom: 64px;
+        }
+
+        .catalog-page .category-heading {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.7rem;
+            font-weight: 500;
+            color: var(--green-dark, #1f3a2e);
+            margin: 0 0 22px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light, #e5e2da);
+        }
+
+        .catalog-page .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px 20px;
+            max-width: 960px;
+        }
+
+        .catalog-page .item {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .catalog-page .item-img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            max-height: 250px;
+            overflow: hidden;
+            background-color: var(--bg-cream, #f7f5f0);
+            margin-bottom: 10px;
+        }
+
+        .catalog-page .item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .catalog-page .item-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 900px) {
+            section.collection-section.catalog-page {
+                grid-template-columns: 1fr;
+            }
+
+            .catalog-page .catalog-sidebar,
+            .catalog-page .catalog-content {
+                grid-column: 1;
+                position: static;
+            }
+
+            .catalog-page .catalog-sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border-light, #e5e2da);
+                padding: 18px 20px;
+            }
+
+            .catalog-page .category-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 8px 16px;
+            }
+
+            .catalog-page .catalog-content {
+                padding: 24px 20px 0;
+            }
+
+            .catalog-page .collection-grid {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <header class="navbar">
+        <a href="index.html" class="logo">VYLO<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="index.html#univers">Notre univers</a>
+            <a href="index.html#valeurs">Nos valeurs</a>
+            <a href="produits.html" class="active">Nos produits</a>
+            <a href="panier.html" data-cart-badge>Mon panier</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vylo.service@gmail.com&su=Contact%20VYLO." target="_blank" rel="noopener" class="btn-nav">Contact</a>
+        </nav>
+    </header>
+
+    <section class="collection-header">
+        <div class="container">
+            <span class="eyebrow">COLLECTION 2026</span>
+            <h1>Nos <em>créations.</em></h1>
+        </div>
+    </section>
+
+    <section class="collection-section catalog-page">
+        <aside class="catalog-sidebar" aria-label="Catégories">
+            <span class="sidebar-title">Catégories</span>
+            <ul class="category-list">
+                <li><a href="#pulls">Pulls</a></li>
+            </ul>
+        </aside>
+
+        <div class="catalog-content">
+            <div id="pulls" class="category-block">
+                <h2 class="category-heading">Pulls</h2>
+                <div class="collection-grid">
+                    <a href="produit.html?id=pull-noir" class="item">
+                        <div class="item-img">
+                            <img src="Sweat.webp" alt="Pull Oversize Noir VYLO.">
+                        </div>
+                        <div class="item-meta">
+                            <span class="item-name">Pull Oversize</span>
+                            <span class="item-price">40 €</span>
+                        </div>
+                    </a>
+
+                    <a href="produit.html?id=pull-creme" class="item">
+                        <div class="item-img">
+                            <img src="Sweat2.webp" alt="Pull Oversize Crème VYLO.">
+                        </div>
+                        <div class="item-meta">
+                            <span class="item-name">Pull Oversize</span>
+                            <span class="item-price">40 €</span>
+                        </div>
+                    </a>
+
+                    <a href="produit.html?id=pull-vert" class="item">
+                        <div class="item-img">
+                            <img src="Sweat3.webp" alt="Pull Oversize Vert Sapin VYLO.">
+                        </div>
+                        <div class="item-meta">
+                            <span class="item-name">Pull Oversize</span>
+                            <span class="item-price">40 €</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-flex">
+            <a href="index.html" class="logo logo-light">VYLO<span>.</span></a>
+            <p class="copyright">© 2026 VYLO. Tous droits réservés.</p>
+            <a href="#top" class="back-to-top">Retour en haut ↑</a>
+        </div>
+    </footer>
+
+    <script src="vayro-cart.js"></script>
+</body>
+</html>
