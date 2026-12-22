@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon panier — VYLO.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        .cart-page { padding: 48px 0 100px; min-height: 65vh; }
+        .cart-page h1 { font-family: var(--font-serif, 'Playfair Display', Georgia, serif); color: var(--green-dark, #1f3a2e); font-size: 2.3rem; font-weight: 500; margin: 6px 0 28px; }
+        .cart-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr); gap: 36px; align-items: start; }
+        .cart-item { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 16px; padding: 16px; background: var(--bg-cream, #f7f5f0); border: 1px solid var(--border-light, #e5e2da); margin-bottom: 14px; align-items: center; }
+        .cart-item img { width: 76px; height: 94px; object-fit: cover; display: block; }
+        .cart-item h2 { margin: 0 0 6px; font-size: 1.05rem; color: var(--green-dark, #1f3a2e); }
+        .cart-meta { margin: 0; color: var(--text-gray, #666); font-size: 0.9rem; }
+        .qty-controls { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+        .qty-controls button { width: 30px; height: 30px; border: 1px solid var(--green-dark, #1f3a2e); background: #fff; color: var(--green-dark, #1f3a2e); cursor: pointer; }
+        .qty-controls .remove-link { width: auto; padding: 0 10px; border-color: #ccc; font-size: 0.82rem; color: var(--text-gray, #666); }
+        .cart-price { font-weight: 600; color: var(--green-dark, #1f3a2e); white-space: nowrap; }
+        .cart-summary { padding: 24px; background: var(--bg-cream, #f7f5f0); border: 1px solid var(--border-light, #e5e2da); }
+        .summary-line { display: flex; justify-content: space-between; margin: 12px 0; }
+        .btn-checkout { width: 100%; padding: 14px; background: var(--green-dark, #1f3a2e); color: #fff; border: none; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; margin-top: 12px; }
+        .btn-checkout:disabled { opacity: 0.45; cursor: not-allowed; }
+        .orders-section { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border-light, #e5e2da); }
+        .order-card { padding: 14px 16px; background: #fff; border: 1px solid var(--border-light, #e5e2da); margin-bottom: 10px; }
+        @media (max-width: 850px) { .cart-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body id="top">
+
+    <header class="navbar">
+        <a href="index.html" class="logo">VYLO<span>.</span></a>
+        <nav class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="index.html#univers">Notre univers</a>
+            <a href="index.html#valeurs">Nos valeurs</a>
+            <a href="produits.html">Nos produits</a>
+            <a href="panier.html" class="active" id="nav-cart-link">Mon panier</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vylo.service@gmail.com&su=Contact%20VYLO." target="_blank" rel="noopener" class="btn-nav">Contact</a>
+        </nav>
+    </header>
+
+    <main class="cart-page">
+        <div class="container">
+            <span class="eyebrow">VYLO. BOUTIQUE</span>
+            <h1>Mon <em>panier.</em></h1>
+
+            <div class="cart-grid">
+                <div id="cart-list"></div>
+
+                <aside class="cart-summary">
+                    <h2 style="margin-top:0;">Récapitulatif</h2>
+                    <div class="summary-line"><span>Arrivée estimée</span><strong id="cart-eta">—</strong></div>
+                    <div class="summary-line" style="font-size:1.15rem;"><span>Total à payer</span><strong id="cart-total">0 €</strong></div>
+                    <button type="button" id="checkout-cart-btn" class="btn-checkout" disabled>Payer tout le panier</button>
+                    <p id="order-confirmed" hidden style="margin-top:12px;color:#1f3a2e;font-weight:500;">Commande enregistrée dans « Mes commandes ».</p>
+                </aside>
+            </div>
+
+            <section class="orders-section">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                    <h2 style="margin:0;">Mes commandes (suivi)</h2>
+                    <button type="button" id="clear-orders-btn" style="padding:8px 12px;cursor:pointer;">Effacer l'historique</button>
+                </div>
+                <div id="orders-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = "vayro_panier_v1";
+
+            function readState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) return JSON.parse(raw);
+                } catch (e) {}
+                try {
+                    if (window.name && window.name.startsWith("VAYRO_STATE:")) {
+                        return JSON.parse(window.name.slice("VAYRO_STATE:".length));
+                    }
+                } catch (e) {}
+                return { cart: [], orders: [] };
+            }
+
+            function writeState(state) {
+                const serialized = JSON.stringify(state);
+                try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+                try { window.name = "VAYRO_STATE:" + serialized; } catch (e) {}
+            }
+
+            function formatDelivery(days) {
+                const d = new Date();
+                d.setDate(d.getDate() + (days || 4));
+                return d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+            }
+
+            const listEl = document.getElementById("cart-list");
+            const totalEl = document.getElementById("cart-total");
+            const etaEl = document.getElementById("cart-eta");
+            const checkoutBtn = document.getElementById("checkout-cart-btn");
+            const ordersEl = document.getElementById("orders-list");
+            const badgeEl = document.getElementById("nav-cart-link");
+
+            function render() {
+                const state = readState();
+                const cart = state.cart || [];
+                const count = cart.reduce((s, i) => s + i.qty, 0);
+                badgeEl.textContent = count > 0 ? "Mon panier (" + count + ")" : "Mon panier";
+
+                if (!cart.length) {
+                    listEl.innerHTML = '<div class="cart-item" style="display:block;">Ton panier est vide. Va sur <a href="produit.html?id=pull-vert">la fiche produit</a> pour ajouter un pull.</div>';
+                    totalEl.textContent = "0 €";
+                    etaEl.textContent = "—";
+                    checkoutBtn.disabled = true;
+                } else {
+                    checkoutBtn.disabled = false;
+                    const maxDays = Math.max(...cart.map((i) => i.days || 4));
+                    let total = 0;
+
+                    listEl.innerHTML = cart.map((item, idx) => {
+                        total += item.price * item.qty;
+                        return (
+                            '<article class="cart-item">' +
+                                '<img src="' + item.img + '" alt="' + item.name + '">' +
+                                '<div>' +
+                                    '<h2>' + item.name + '</h2>' +
+                                    '<p class="cart-meta">Taille <strong>' + item.size + '</strong> • ' + item.price + ' € / unité</p>' +
+                                    '<div class="qty-controls">' +
+                                        '<button type="button" data-op="dec" data-idx="' + idx + '">−</button>' +
+                                        '<span>' + item.qty + '</span>' +
+                                        '<button type="button" data-op="inc" data-idx="' + idx + '">+</button>' +
+                                        '<button type="button" class="remove-link" data-op="del" data-idx="' + idx + '">Supprimer</button>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<strong class="cart-price">' + (item.price * item.qty) + ' €</strong>' +
+                            '</article>'
+                        );
+                    }).join("");
+
+                    totalEl.textContent = total + " €";
+                    etaEl.textContent = formatDelivery(maxDays);
+                }
+
+                const orders = state.orders || [];
+                ordersEl.innerHTML = orders.length
+                    ? orders.map((o) => '<div class="order-card"><strong>' + o.code + '</strong> — ' + o.summary + '<br><span class="cart-meta">Total : ' + o.total + ' € • Arrivée estimée : ' + o.delivery + '</span></div>').join("")
+                    : '<p class="cart-meta">Aucune commande validée pour le moment.</p>';
+            }
+
+            listEl.addEventListener("click", (e) => {
+                const btn = e.target.closest("button[data-op]");
+                if (!btn) return;
+                const idx = parseInt(btn.dataset.idx, 10);
+                const state = readState();
+                if (!state.cart[idx]) return;
+                if (btn.dataset.op === "inc") state.cart[idx].qty += 1;
+                if (btn.dataset.op === "dec") state.cart[idx].qty -= 1;
+                if (btn.dataset.op === "del" || state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+                writeState(state);
+                render();
+            });
+
+            checkoutBtn.addEventListener("click", () => {
+                const state = readState();
+                if (!state.cart.length) return;
+                const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+                const maxDays = Math.max(...state.cart.map((i) => i.days || 4));
+                state.orders = state.orders || [];
+                state.orders.unshift({
+                    code: "VYR-" + Math.floor(1000 + Math.random() * 9000),
+                    summary: state.cart.map((i) => i.qty + " × " + i.name + " (" + i.size + ")").join(", "),
+                    total,
+                    delivery: formatDelivery(maxDays)
+                });
+                state.cart = [];
+                writeState(state);
+                render();
+                document.getElementById("order-confirmed").hidden = false;
+            });
+
+            document.getElementById("clear-orders-btn").addEventListener("click", () => {
+                const state = readState();
+                state.orders = [];
+                writeState(state);
+                render();
+            });
+
+            render();
+        })();
+    </script>
+</body>
+</html>
